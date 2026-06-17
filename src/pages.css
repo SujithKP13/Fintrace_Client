@@ -1,0 +1,559 @@
+/* ── Shared page layout ── */
+.page-wrap { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+.page-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+}
+.page-title { font-size: 20px; font-weight: 700; margin-bottom: 3px; }
+.page-sub   { font-size: 13px; color: var(--text-secondary); }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-blue); color: #fff;
+  border: none; border-radius: 7px;
+  padding: 8px 16px; font-size: 12px;
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  cursor: pointer; transition: opacity 0.15s; white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg-kpi);
+  color: var(--text-secondary);
+  border: 0.5px solid var(--border-card);
+  border-radius: 7px; padding: 8px 14px;
+  font-size: 12px; font-family: 'Syne', sans-serif; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+
+/* ── Upload page ── */
+.drop-zone {
+  border: 1.5px dashed var(--border-card);
+  border-radius: 12px;
+  padding: 48px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  cursor: pointer; transition: all 0.2s;
+  background: var(--bg-kpi);
+  text-align: center;
+}
+.drop-zone:hover, .drop-zone.dragging {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-muted);
+}
+.drop-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--accent-blue-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: var(--accent-blue); margin-bottom: 4px;
+}
+.drop-title { font-size: 15px; font-weight: 600; }
+.drop-sub   { font-size: 12px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.drop-types { display: flex; gap: 8px; margin-top: 6px; }
+.type-chip  {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; padding: 4px 10px; border-radius: 20px;
+  font-family: 'DM Mono', monospace; border: 0.5px solid var(--border-card);
+  background: var(--bg-card);
+}
+.type-chip.pdf { color: #ef4444; border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.07); }
+.type-chip.xls { color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.07); }
+.type-chip.csv { color: #3b82f6; border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.07); }
+
+.file-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--border-subtle);
+  transition: background 0.12s;
+}
+.file-row:last-child { border-bottom: none; }
+.file-row:hover { background: var(--bg-table-row); }
+.file-icon-wrap { width: 36px; height: 36px; border-radius: 8px; background: var(--bg-kpi); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.file-info  { flex: 1; min-width: 0; }
+.file-name  { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-size  { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
+.file-bar-track { height: 4px; background: var(--bar-track); border-radius: 2px; overflow: hidden; margin-top: 5px; }
+.file-bar-fill  { height: 100%; background: var(--accent-blue); border-radius: 2px; transition: width 0.3s ease; }
+.file-remove {
+  width: 28px; height: 28px; border-radius: 6px; border: none;
+  background: transparent; color: var(--text-muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+  transition: all 0.12s;
+}
+.file-remove:hover { background: var(--risk-high-bg); color: var(--risk-high-text); }
+
+.up-status {
+  font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+  font-family: 'DM Mono', monospace; white-space: nowrap;
+}
+.status-queued  { background: var(--bg-badge); color: var(--text-secondary); }
+.status-parsing { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.status-done    { background: var(--risk-low-bg); color: var(--risk-low-text); }
+.status-error   { background: var(--risk-high-bg); color: var(--risk-high-text); }
+
+.up-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.up-info-card { padding: 20px; display: flex; flex-direction: column; }
+.up-info-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.up-info-body  { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ── Smart Sort ── */
+.ss-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+.ss-filters { overflow: hidden; }
+.ss-filter-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.ss-filter-group { display: flex; flex-direction: column; gap: 6px; }
+.ss-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-muted); font-family: 'DM Mono', monospace;
+}
+.ss-input {
+  background: var(--bg-input);
+  border: 0.5px solid var(--border-card);
+  border-radius: 6px; padding: 7px 10px;
+  font-size: 12px; font-family: 'DM Mono', monospace;
+  color: var(--text-primary); outline: none; width: 100%;
+  transition: border-color 0.15s;
+}
+.ss-input:focus { border-color: var(--accent-blue); }
+.ss-chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.ss-chip {
+  font-size: 11px; padding: 3px 9px; border-radius: 20px;
+  border: 0.5px solid var(--border-card);
+  background: var(--bg-input); color: var(--text-secondary);
+  cursor: pointer; transition: all 0.12s;
+  font-family: 'DM Mono', monospace;
+}
+.ss-chip:hover { color: var(--text-primary); }
+.ss-chip.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+.ss-toggle-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text-secondary); cursor: pointer;
+}
+.ss-results { min-width: 0; }
+.type-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-family: 'DM Mono', monospace; font-weight: 600; }
+.type-debit  { background: rgba(239,68,68,0.1);  color: var(--risk-high-text); }
+.type-credit { background: rgba(16,185,129,0.1); color: var(--risk-low-text);  }
+
+/* ── Fraud Alerts ── */
+.fa-summary-row { display: flex; gap: 10px; }
+.fa-summary-chip { flex: 1; padding: 14px 16px; border-radius: 10px; text-align: center; }
+.fa-tabs { display: flex; gap: 4px; border-bottom: 0.5px solid var(--border-subtle); }
+.fa-tab {
+  font-size: 12px; font-family: 'DM Mono', monospace; font-weight: 500;
+  padding: 8px 16px; border: none; background: transparent;
+  color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -0.5px; transition: all 0.15s;
+}
+.fa-tab:hover { color: var(--text-primary); }
+.fa-tab.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+.fa-alert-card { overflow: visible; }
+.fa-alert-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; cursor: pointer;
+  transition: background 0.12s;
+}
+.fa-alert-header:hover { background: var(--bg-table-row); }
+.fa-alert-left { display: flex; align-items: center; gap: 12px; }
+.fa-alert-body {
+  padding: 16px; border-top: 0.5px solid var(--border-subtle);
+  background: var(--bg-kpi);
+}
+.fa-alert-summary { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+.fa-detail-grid { display: grid; grid-template-columns: 1fr 280px; gap: 20px; }
+.fa-detail-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+.fa-evidence-list { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+.fa-evidence-list li { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.fa-meta-box { background: var(--bg-card); border: 0.5px solid var(--border-card); border-radius: 8px; padding: 14px; }
+.fa-meta-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 0.5px solid var(--border-subtle); font-size: 11px; }
+.fa-meta-row:last-of-type { border-bottom: none; }
+.fa-meta-key { color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.fa-meta-val { color: var(--text-primary); font-family: 'DM Mono', monospace; font-weight: 500; text-align: right; }
+
+/* ── Analytics ── */
+.an-stat-row { display: flex; gap: 10px; }
+
+/* ── Court Reports & Evidence Export ── */
+.cr-layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+.cr-field { display: flex; flex-direction: column; gap: 6px; }
+.cr-two   { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cr-section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cr-check-row { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); cursor: pointer; }
+.cr-check-row input { accent-color: var(--accent-blue); }
+.cr-success {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--risk-low-bg); border: 0.5px solid var(--risk-low-bdr);
+  border-radius: 8px; padding: 12px 14px;
+}
+.cr-report-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-bottom: 0.5px solid var(--border-subtle);
+  cursor: pointer; transition: background 0.12s;
+}
+.cr-report-row:last-child { border-bottom: none; }
+.cr-report-row:hover, .cr-report-row.selected { background: var(--bg-table-row); }
+.cr-pdf-icon {
+  width: 38px; height: 38px; border-radius: 8px;
+  background: rgba(239,68,68,0.08); border: 0.5px solid rgba(239,68,68,0.2);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.cr-custody-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 14px 16px; border-top: 0.5px solid var(--border-subtle);
+  background: var(--bg-kpi);
+}
+.spin { display: inline-block; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Settings ── */
+.st-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+/* ═══════════════════════════════════════════════════════════════
+   FRAUD ENGINE — CSS improvements
+   Paste this at the very bottom of your src/pages.css
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Case risk banner ──────────────────────────────────────────── */
+.fe-case-banner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.fe-banner-left {
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 200px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Subtle radial glow behind the score number */
+.fe-banner-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 60%, rgba(59,130,246,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.fe-banner-left > div:first-child {
+  font-size: 10px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+  font-family: 'DM Mono', monospace !important;
+}
+
+/* The big score number */
+.fe-banner-left > div:nth-child(2) {
+  font-size: 72px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -4px;
+  font-family: 'Syne', sans-serif !important;
+}
+
+/* / 100 — MED RISK */
+.fe-banner-left > div:nth-child(3) {
+  font-size: 12px !important;
+  font-family: 'DM Mono', monospace !important;
+  color: var(--text-muted) !important;
+  letter-spacing: 0.5px;
+}
+
+/* Vertical divider */
+.fe-banner-divider {
+  width: 0.5px;
+  align-self: stretch;
+  background: var(--border-subtle);
+  margin: 24px 0;
+  flex-shrink: 0;
+}
+
+/* KPI stats grid */
+.fe-banner-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  flex: 1;
+  padding: 24px 32px;
+}
+
+.fe-banner-kpis > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.fe-banner-kpis > div:hover {
+  background: var(--bg-table-row);
+}
+
+/* Large number in each KPI cell */
+.fe-banner-kpis > div > div:first-child {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  font-family: 'Syne', sans-serif !important;
+  margin-bottom: 5px;
+}
+
+/* Label under each KPI */
+.fe-banner-kpis > div > div:last-child {
+  font-size: 10px !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted) !important;
+  font-family: 'DM Mono', monospace !important;
+  text-align: center;
+}
+
+/* ── Score indicators card ─────────────────────────────────────── */
+.fe-indicators-card {
+  flex: 1;
+}
+
+/* Each indicator row */
+.fe-indicators-card .ft-card-body > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 0.5px solid var(--border-subtle);
+  transition: background 0.1s;
+}
+
+.fe-indicators-card .ft-card-body > div:last-child {
+  border-bottom: none;
+}
+
+.fe-indicators-card .ft-card-body > div:hover {
+  padding-left: 6px;
+  padding-right: 6px;
+  border-radius: 6px;
+  margin: 0 -6px;
+}
+
+/* Indicator dot — make it larger and glowing when active */
+.fe-indicators-card .ft-card-body > div > div:first-child {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px transparent;
+  transition: box-shadow 0.3s;
+}
+
+/* Glow on triggered dots */
+.fe-indicators-card .ft-card-body > div > div:first-child[style*="rgb(59, 130, 246)"],
+.fe-indicators-card .ft-card-body > div > div:first-child[style*="#3b82f6"] {
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+/* Indicator name text */
+.fe-indicators-card .ft-card-body > div > div:nth-child(2) {
+  font-size: 13px !important;
+  font-weight: 500;
+  min-width: 175px;
+  flex-shrink: 0;
+}
+
+/* Bar track — taller and more visible */
+.fe-indicators-card .ft-card-body > div > div:nth-child(3) {
+  flex: 1;
+}
+
+.fe-indicators-card .ft-bar-track {
+  height: 8px !important;
+  border-radius: 4px !important;
+}
+
+.fe-indicators-card .ft-bar-fill {
+  height: 8px !important;
+  border-radius: 4px !important;
+}
+
+/* Score chip (+50, +60 etc.) */
+.fe-indicators-card .ft-card-body > div > div:last-child {
+  font-size: 12px !important;
+  font-family: 'DM Mono', monospace !important;
+  font-weight: 700 !important;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* ── Risk score bands ──────────────────────────────────────────── */
+.fe-band-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid !important;
+  transition: transform 0.15s, box-shadow 0.15s !important;
+}
+
+.fe-band-row:hover {
+  transform: translateX(3px);
+}
+
+/* Range text */
+.fe-band-row > div:first-child {
+  font-size: 15px !important;
+  font-family: 'DM Mono', monospace !important;
+  font-weight: 800 !important;
+  min-width: 76px;
+}
+
+/* Arrow icon */
+.fe-band-row > i {
+  font-size: 15px !important;
+}
+
+/* Risk level label */
+.fe-band-row > div:last-child {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+}
+
+/* ── Fraud types detected ──────────────────────────────────────── */
+.fe-fraud-type-row,
+.fa-alert-body .fa-alert-body + div > div {
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border-subtle);
+}
+
+/* ── Fraud alert cards (transaction list) ──────────────────────── */
+.fa-alert-card {
+  transition: box-shadow 0.15s, transform 0.12s !important;
+}
+
+.fa-alert-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+  transform: translateY(-1px);
+}
+
+.fa-alert-header {
+  padding: 16px !important;
+}
+
+/* Risk badge — slightly larger */
+.fa-alert-header .ft-risk {
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+  border-radius: 5px !important;
+  letter-spacing: 0.8px;
+}
+
+/* Score bar under the amount */
+.fa-alert-header > div:last-child > div:last-child {
+  margin-top: 6px !important;
+}
+
+.fa-alert-header .ft-bar-track {
+  height: 4px !important;
+}
+
+/* Expanded body */
+.fa-alert-body {
+  border-top: 1px solid var(--border-subtle) !important;
+  padding: 20px !important;
+}
+
+/* Evidence list items */
+.fa-evidence-list li {
+  font-size: 13px !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.7 !important;
+  padding-left: 4px;
+}
+
+.fa-evidence-list li::marker {
+  color: var(--accent-blue);
+}
+
+/* Metadata box */
+.fa-meta-box {
+  border-radius: 10px !important;
+  padding: 16px !important;
+  border: 0.5px solid var(--border-card) !important;
+}
+
+.fa-meta-row {
+  padding: 7px 0 !important;
+  font-size: 12px !important;
+}
+
+.fa-meta-key {
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+}
+
+.fa-meta-val {
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Filter tabs ───────────────────────────────────────────────── */
+.fa-tabs {
+  gap: 2px !important;
+  padding-bottom: 0 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  margin-bottom: 4px;
+}
+
+.fa-tab {
+  font-size: 13px !important;
+  padding: 10px 20px !important;
+  border-radius: 6px 6px 0 0 !important;
+  font-weight: 600 !important;
+  transition: all 0.15s !important;
+}
+
+.fa-tab:not(.active):hover {
+  background: var(--bg-table-row) !important;
+  color: var(--text-primary) !important;
+}
+
+.fa-tab.active {
+  background: var(--accent-blue-muted) !important;
+  border-bottom-color: var(--accent-blue) !important;
+  border-bottom-width: 2px !important;
+}
+
+/* ── Mid grid card spacing ─────────────────────────────────────── */
+.ft-mid-grid {
+  gap: 20px !important;
+}
+
+.ft-mid-grid .ft-card-header {
+  padding: 16px 18px 12px !important;
+}
+
+.ft-mid-grid .ft-card-body {
+  padding: 18px !important;
+}
+
+/* ── General card polish ───────────────────────────────────────── */
+.ft-card {
+  border-radius: 12px !important;
+  transition: box-shadow 0.15s !important;
+}
+
+.ft-card-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
